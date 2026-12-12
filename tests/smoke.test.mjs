@@ -11,6 +11,7 @@ const __dirname = path.dirname(__filename);
 const REPO_ROOT = path.resolve(__dirname, '..');
 const RENDER_SCRIPT = path.join(REPO_ROOT, 'scripts', 'render.mjs');
 const THEMES_SCRIPT = path.join(REPO_ROOT, 'scripts', 'themes.mjs');
+const LINT_SCRIPT = path.join(REPO_ROOT, 'scripts', 'lint-html.mjs');
 
 function runNode(script, args, opts = {}) {
   return spawnSync(process.execPath, [script, ...args], {
@@ -179,4 +180,59 @@ test('all built-in themes have valid token schemas and all 8 starter templates e
 
   const templateFiles = fs.readdirSync(path.join(REPO_ROOT, 'templates')).filter((f) => f.endsWith('.html'));
   assert.equal(templateFiles.length, 8, `Expected 8 starter templates, got ${templateFiles.length}`);
+});
+
+test('lint-html.mjs and render.mjs --lint/--lint-strict catch slop and pass clean showcase HTML', () => {
+  const showcasePath = path.join(REPO_ROOT, 'examples', 'when-the-chain-stops-being-the-product.html');
+  const cleanRes = runNode(LINT_SCRIPT, ['--in', showcasePath, '--strict']);
+  assert.equal(cleanRes.status, 0, cleanRes.stderr || cleanRes.stdout);
+  const cleanReport = JSON.parse(cleanRes.stdout);
+  assert.equal(cleanReport.ok, true);
+  assert.equal(cleanReport.totalFindings, 0);
+
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'dig-lint-'));
+  try {
+    const dirtyHtml = path.join(tmpDir, 'slop.html');
+    fs.writeFileSync(
+      dirtyHtml,
+      `<!DOCTYPE html><html><head><title>Ignored — Title</title><style>body{background:linear-gradient(#a855f7,#06b6d4);}</style></head><body><h1>Seamless Revolutionary Product — Next-Gen</h1><footer>@your_handle</footer></body></html>`,
+      'utf8',
+    );
+
+    const lintRes = runNode(LINT_SCRIPT, ['--in', dirtyHtml, '--strict']);
+    assert.notEqual(lintRes.status, 0);
+    const report = JSON.parse(lintRes.stdout);
+    const rules = new Set(report.findings.map((f) => f.rule));
+    assert.ok(rules.has('no-placeholder'));
+    assert.ok(rules.has('no-ai-buzzword'));
+    assert.ok(rules.has('no-em-dash'));
+    assert.ok(rules.has('no-cyberpunk-cliche'));
+
+    // --lint-strict should abort before creating output file
+    const blockedOut = path.join(tmpDir, 'blocked.png');
+    const strictRender = runNode(RENDER_SCRIPT, [
+      '--in', dirtyHtml,
+      '--out', blockedOut,
+      '--preset', 'square',
+      '--lint-strict',
+    ]);
+    assert.notEqual(strictRender.status, 0);
+    assert.equal(fs.existsSync(blockedOut), false);
+
+    // --lint (non-strict) should still render and embed lint report
+    const warnOut = path.join(tmpDir, 'warn.png');
+    const warnRender = runNode(RENDER_SCRIPT, [
+      '--in', dirtyHtml,
+      '--out', warnOut,
+      '--preset', 'square',
+      '--lint',
+      '--offline',
+    ]);
+    assert.equal(warnRender.status, 0, warnRender.stderr);
+    assert.equal(fs.existsSync(warnOut), true);
+    const parsedWarn = JSON.parse(warnRender.stdout);
+    assert.ok(parsedWarn.lint.totalFindings >= 4);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
 });

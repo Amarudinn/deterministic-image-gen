@@ -36,13 +36,15 @@ node ./scripts/themes.mjs list
 
 ## Step 2: Design the HTML/CSS/SVG Source
 
-Read [design-principles.md](./references/design-principles.md) before authoring new layouts so outputs look like intentional graphic design rather than generic AI templates.
+Read [design-principles.md](./references/design-principles.md) and [anti-slop-rules.md](./references/anti-slop-rules.md) before authoring new layouts so both typography and copy look like intentional human craft rather than generic AI templates.
 
+- **Companion Skill Pairing (`antislop-ai`):** If the user has installed [`antislop-ai`](https://github.com/miqdadbadjuber/anti-slop) (`antislop` / `antislop-copywriting`) in their agent environment, apply its filters alongside `anti-slop-rules.md` when drafting headlines, decks, CTA buttons, and UI components.
 - Start from the closest file in `./templates/` (`editorial-split.html`, `architecture-stack.html`, `comparison-card.html`, `metrics-bento.html`, `changelog-release.html`, `thread-cover-checklist.html`, `quote-card.html`, `remotion-overlay-card.html`) or write a bespoke HTML file that consumes CSS variables (`--bg`, `--surface`, `--surface-alt`, `--text`, `--muted`, `--accent`, `--accent-ink`, `--border`, `--font-display`, `--font-serif`, `--font-mono`).
 - Using those CSS variable names allows `--theme <name>` in `render.mjs` to re-theme any layout automatically.
 - Keep `html, body` fixed to `100vw` × `100vh` with `overflow: hidden` so the output matches the target aspect ratio cleanly.
+- Never invent fake stats/metrics and always replace starter placeholders (`@your_handle`, `Lorem ipsum`, `TBD`).
 
-## Step 3: Render via `scripts/render.mjs`
+## Step 3: Lint & Render via `scripts/render.mjs`
 
 Run a quick environment check on first use in a new machine:
 
@@ -50,21 +52,24 @@ Run a quick environment check on first use in a new machine:
 node ./scripts/render.mjs --check
 ```
 
-Render a single image (example):
+Render with built-in anti-slop linting enabled (catches AI buzzwords, em-dash overuse, neon clichés, and forgotten placeholders before delivery):
 
 ```bash
 node ./scripts/render.mjs \
   --in ./banner.html \
   --out ./banner.png \
   --preset x-post \
-  --theme aurora-editorial
+  --theme aurora-editorial \
+  --lint
 ```
 
 Key flags:
 - `--preset <name>` or `--width <px> --height <px> --scale <n>`
 - `--theme <name>` to inject saved/built-in CSS tokens
+- `--lint` (warn on slop/placeholders) or `--lint-strict` (abort render on any finding)
 - `--transparent` (plus `--force-transparent` if needed) for alpha-channel PNG/WebP overlays
 - `--batch <manifest.json>` to render many assets in a single Chromium launch
+- `--offline` to block external network requests when working offline
 
 ## Step 4: Verify Output Visually
 

@@ -9,6 +9,7 @@
   "scripts": {
     "check": "node ./scripts/render.mjs --check",
     "render": "node ./scripts/render.mjs",
+    "lint": "node ./scripts/lint-html.mjs",
     "themes": "node ./scripts/themes.mjs list",
     "test": "node --test ./tests/smoke.test.mjs"
   },

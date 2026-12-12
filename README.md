@@ -23,6 +23,7 @@ AI image generators excel at illustration, not graphic design. When you need **c
 - **8 Responsive Starter Templates** — editorial covers, system architecture stacks, before/after comparisons, KPI bento dashboards, changelog announcements, thread covers, quote cards, and alpha-transparent Remotion overlays.
 - **Ready-to-use Presets** — `x-post` (`1920×1080 @1.5x`), `x-article` (`1500×600 @2x`), `og-image` (`1200×630 @2x`), `square`, `portrait`, `vertical` (`1080×1920`), `video-hd`, and `video-4k`.
 - **Batch & Alpha Transparency** — `--batch manifest.json` renders multiple assets in a single browser launch; `--transparent` preserves alpha channels for video overlays.
+- **Built-in Anti-Slop Guardrails** — includes `references/anti-slop-rules.md`, a zero-dependency deterministic HTML linter (`scripts/lint-html.mjs` + `--lint` / `--lint-strict`), and native pairing guidance for [`antislop-ai`](https://github.com/miqdadbadjuber/anti-slop).
 
 ---
 
@@ -93,6 +94,32 @@ node scripts/themes.mjs get my-brand --css
 node scripts/themes.mjs delete my-brand
 ```
 
+### Anti-Slop Linting (Built-in + Optional `npx antislop-ai`)
+
+Catch generic AI buzzwords, forgotten placeholders (`@your_handle`, `Lorem ipsum`), em-dash overuse, and neon UI clichés before rendering:
+
+```bash
+# Standalone check
+node scripts/lint-html.mjs --in banner.html --strict
+
+# Render with non-blocking warnings
+node scripts/render.mjs --in banner.html --out banner.png --preset x-post --lint
+
+# Strict mode: block render if any anti-slop issue is found
+node scripts/render.mjs --in banner.html --out banner.png --preset x-post --lint-strict
+```
+
+**Optional Companion Skill — Pair with `antislop-ai`:**  
+For even stricter copywriting and UI filtering across your entire agent workspace, pair `deterministic-image-gen` with [`miqdadbadjuber/anti-slop`](https://github.com/miqdadbadjuber/anti-slop):
+
+```bash
+npx antislop-ai
+# or via skills.sh
+npx skills add miqdadbadjuber/anti-slop
+```
+
+When installed alongside `deterministic-image-gen`, `SKILL.md` automatically instructs your agent to apply `antislop` / `antislop-copywriting` rules to all headlines, microcopy, and UI components before rendering.
+
 ### Run automated smoke tests
 ```bash
 npm test
@@ -145,10 +172,12 @@ deterministic-image-gen/
 ├── package.json                    # Minimal dependency (playwright-core) + npm test
 ├── scripts/
 │   ├── render.mjs                  # Cross-platform HTML/CSS/SVG -> PNG/JPG/WebP renderer
+│   ├── lint-html.mjs               # Deterministic anti-slop & placeholder HTML linter
 │   ├── themes.mjs                  # Theme & preference persistence CLI
 │   └── lib/config.mjs              # Shared presets, browser detection, and store helpers
 ├── references/
-│   ├── design-principles.md        # Anti-AI-slop Swiss grid & typography guidelines
+│   ├── design-principles.md        # Swiss grid & typography guidelines
+│   ├── anti-slop-rules.md          # Visual copywriting & component anti-slop rules
 │   ├── presets.md                  # Social, web, and video dimension specs
 │   └── remotion-integration.md     # Guide for pairing with Remotion video projects
 ├── templates/                      # 8 responsive, token-driven HTML/CSS/SVG templates

@@ -11,6 +11,7 @@ import {
   readJsonFile,
   themeToCssVars,
 } from './lib/config.mjs';
+import { lintHtmlFile } from './lint-html.mjs';
 
 const KNOWN_FLAGS = new Set([
   'in',
@@ -28,6 +29,8 @@ const KNOWN_FLAGS = new Set([
   'timeout',
   'full-page',
   'offline',
+  'lint',
+  'lint-strict',
   'browser-path',
   'batch',
   'check',
@@ -58,6 +61,8 @@ Options:
   --transparent          Omit default background for transparent PNG/WebP overlays (Remotion-ready)
   --force-transparent    Force html/body background transparent when using --transparent
   --offline              Block external http(s) requests so offline renders never stall
+  --lint                 Run anti-slop linter on input HTML and include findings in output
+  --lint-strict          Abort render with exit code 1 if anti-slop linter finds any issues
   --wait <ms>            Extra settle delay after fonts load (0..30000, default: 150)
   --timeout <ms>         Page load timeout in ms (1000..120000, default: 15000)
   --full-page            Capture full scrollable page instead of fixed viewport
@@ -333,6 +338,32 @@ async function main() {
     );
   }
 
+  const lintStrict = Boolean(flags['lint-strict']);
+  const runLint = Boolean(flags.lint) || lintStrict;
+  const lintReports = new Map();
+
+  if (runLint) {
+    let anyFindings = false;
+    for (const job of jobsInput) {
+      const report = lintHtmlFile(job.inPath);
+      lintReports.set(job.inPath, report);
+      if (report.totalFindings > 0) {
+        anyFindings = true;
+        console.error(
+          `Anti-slop lint found ${report.totalFindings} issue(s) in ${path.basename(job.inPath)}:`,
+        );
+        for (const finding of report.findings) {
+          console.error(`  [${finding.severity.toUpperCase()}] (${finding.rule}) ${finding.message}`);
+        }
+      }
+    }
+    if (lintStrict && anyFindings) {
+      const summary = Array.from(lintReports.values());
+      console.log(JSON.stringify(summary.length === 1 ? summary[0] : { lint: summary }, null, 2));
+      throw new Error('Render aborted by --lint-strict due to anti-slop findings.');
+    }
+  }
+
   const browserPath = findBrowserExecutable(
     typeof flags['browser-path'] === 'string' ? flags['browser-path'] : undefined,
   );
@@ -351,7 +382,11 @@ async function main() {
   try {
     const results = [];
     for (const job of jobsInput) {
-      results.push(await renderJob(browser, job));
+      const rendered = await renderJob(browser, job);
+      if (runLint) {
+        rendered.lint = lintReports.get(job.inPath);
+      }
+      results.push(rendered);
     }
     console.log(JSON.stringify(results.length === 1 ? results[0] : { rendered: results }, null, 2));
   } finally {
