@@ -1,0 +1,18 @@
+{
+  "name": "amber-terminal",
+  "label": "Amber Terminal",
+  "description": "Carbon dark terminal aesthetic with high-visibility amber accents for markets, data, and engineering.",
+  "tokens": {
+    "bg": "#0C0B09",
+    "surface": "#161410",
+    "surface-alt": "#100F0C",
+    "text": "#FAF7F2",
+    "muted": "#A89F91",
+    "accent": "#F59E0B",
+    "accent-ink": "#120D04",
+    "border": "rgba(245, 158, 11, 0.18)",
+    "font-display": "'Segoe UI Variable Display', 'Inter', -apple-system, sans-serif",
+    "font-serif": "'Georgia', 'Times New Roman', serif",
+    "font-mono": "'JetBrains Mono', 'Cascadia Code', 'Consolas', ui-monospace, monospace"
+  }
+}

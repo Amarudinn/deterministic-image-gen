@@ -1,0 +1,18 @@
+{
+  "name": "violet-studio",
+  "label": "Violet Design Studio",
+  "description": "Deep obsidian indigo with luminous soft violet accents suited for AI, tooling, and creative tech.",
+  "tokens": {
+    "bg": "#0B0914",
+    "surface": "#151226",
+    "surface-alt": "#100D1D",
+    "text": "#F5F3FF",
+    "muted": "#A39BBF",
+    "accent": "#A78BFA",
+    "accent-ink": "#0E091C",
+    "border": "rgba(167, 139, 250, 0.2)",
+    "font-display": "'Inter', 'Segoe UI Variable Display', -apple-system, sans-serif",
+    "font-serif": "'Georgia', 'Times New Roman', serif",
+    "font-mono": "'JetBrains Mono', 'SFMono-Regular', 'Consolas', ui-monospace, monospace"
+  }
+}

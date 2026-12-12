@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Thread Cover & Checklist Roadmap</title>
+<style>
+  :root {
+    --bg: #0A0C0B;
+    --surface: #131815;
+    --surface-alt: #0D100E;
+    --text: #F5F7F5;
+    --muted: #9AA69E;
+    --accent: #CBEB90;
+    --accent-ink: #0B0F0C;
+    --border: rgba(255, 255, 255, 0.12);
+    --font-display: 'Segoe UI Variable Display', 'Inter', -apple-system, sans-serif;
+    --font-serif: 'Sitka Text', 'Georgia', serif;
+    --font-mono: 'JetBrains Mono', 'Consolas', ui-monospace, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-display);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .canvas {
+    width: 100%;
+    height: 100%;
+    padding: 5vh 4.8vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background:
+      radial-gradient(60% 55% at 15% 15%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 65%),
+      var(--bg);
+  }
+
+  .mono { font-family: var(--font-mono); }
+
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 2vh;
+    border-bottom: 1px solid var(--border);
+    font-size: clamp(11px, 1.35vh, 14px);
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .thread-tag {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3.4vh;
+    padding: 2vh 0;
+  }
+
+  h1 {
+    font-size: clamp(38px, 5.2vw, 82px);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    font-weight: 700;
+    max-width: 92%;
+  }
+
+  h1 .accent {
+    color: var(--accent);
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  .roadmap {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.6vw;
+  }
+
+  .point {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 2.2vh 1.8vw;
+  }
+
+  .point-num {
+    font-size: clamp(11px, 1.3vh, 13px);
+    letter-spacing: 0.14em;
+    color: var(--accent);
+    margin-bottom: 1vh;
+  }
+
+  .point-title {
+    font-size: clamp(16px, 2vh, 22px);
+    font-weight: 700;
+    margin-bottom: 0.6vh;
+  }
+
+  .point-desc {
+    font-size: clamp(13px, 1.5vh, 16px);
+    line-height: 1.42;
+    color: var(--muted);
+  }
+
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 2vh;
+    border-top: 1px solid var(--border);
+    font-size: clamp(11px, 1.35vh, 14px);
+    letter-spacing: 0.12em;
+    color: var(--muted);
+  }
+
+  @media (max-aspect-ratio: 11/10) {
+    .roadmap { grid-template-columns: 1fr; gap: 1.8vh; }
+    .point { padding: 2.2vh 4vw; }
+    h1 { font-size: clamp(44px, 7.2vw, 76px); max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+  <div class="canvas">
+    <header class="top mono">
+      <span class="thread-tag">DEEP DIVE · 1 / 8</span>
+      <span>GUIDE &amp; PLAYBOOK</span>
+    </header>
+
+    <main class="content">
+      <h1>How to Build <span class="accent">Editorial-Grade</span><br />Visuals Without AI Slop.</h1>
+
+      <section class="roadmap">
+        <div class="point">
+          <div class="point-num mono">01 / SYSTEM</div>
+          <div class="point-title">Swiss Grid Discipline</div>
+          <div class="point-desc">Anchor every cover with clean hairlines, hierarchy, and generous negative space.</div>
+        </div>
+        <div class="point">
+          <div class="point-num mono">02 / TOKENS</div>
+          <div class="point-title">Reusable Brand Themes</div>
+          <div class="point-desc">Store exact colors and font stacks once, then re-theme any layout in one flag.</div>
+        </div>
+        <div class="point">
+          <div class="point-num mono">03 / MOTION</div>
+          <div class="point-title">Remotion Ready</div>
+          <div class="point-desc">Batch-export transparent overlays straight into your video composition.</div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer mono">
+      <span>@your_handle</span>
+      <span style="color: var(--accent);">READ BELOW ↓</span>
+    </footer>
+  </div>
+</body>
+</html>

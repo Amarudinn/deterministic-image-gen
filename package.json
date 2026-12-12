@@ -1,0 +1,48 @@
+{
+  "name": "deterministic-image-gen",
+  "version": "1.0.0",
+  "description": "Pixel-perfect, deterministic visual asset generation via HTML/CSS/SVG and headless Chromium for editorial banners, diagrams, social cards, and Remotion video assets.",
+  "type": "module",
+  "bin": {
+    "deterministic-image-gen": "./scripts/render.mjs"
+  },
+  "scripts": {
+    "check": "node ./scripts/render.mjs --check",
+    "render": "node ./scripts/render.mjs",
+    "themes": "node ./scripts/themes.mjs list",
+    "test": "node --test ./tests/smoke.test.mjs"
+  },
+  "files": [
+    "SKILL.md",
+    "README.md",
+    "LICENSE",
+    "scripts/",
+    "references/",
+    "templates/",
+    "themes/",
+    "examples/"
+  ],
+  "keywords": [
+    "ai-skill",
+    "antigravity",
+    "claude-code",
+    "codex",
+    "html-to-png",
+    "playwright",
+    "remotion",
+    "editorial-design",
+    "banner-generator"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Amarudinn/deterministic-image-gen.git"
+  },
+  "author": "Amarudinn",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "playwright-core": "^1.52.0"
+  }
+}

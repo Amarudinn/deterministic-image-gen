@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Remotion Transparent Overlay Card</title>
+<style>
+  :root {
+    --bg: transparent;
+    --surface: #131815;
+    --surface-alt: #0D100E;
+    --text: #F5F7F5;
+    --muted: #9AA69E;
+    --accent: #CBEB90;
+    --accent-ink: #0B0F0C;
+    --border: rgba(255, 255, 255, 0.14);
+    --font-display: 'Segoe UI Variable Display', 'Inter', -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Consolas', ui-monospace, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: transparent !important;
+    color: var(--text);
+    font-family: var(--font-display);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .overlay-card {
+    width: min(780px, 88vw);
+    background: var(--surface);
+    border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border));
+    border-radius: 22px;
+    padding: 36px 40px;
+    box-shadow: 0 32px 80px rgba(0, 0, 0, 0.55);
+  }
+
+  .mono { font-family: var(--font-mono); }
+
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+  }
+
+  .title { font-size: 26px; font-weight: 700; }
+
+  .badge {
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    padding: 6px 14px;
+    border-radius: 999px;
+    text-transform: uppercase;
+  }
+
+  .metric-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 26px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  .val { font-size: 40px; font-weight: 700; letter-spacing: -0.02em; }
+  .sub { font-size: 16px; color: var(--muted); margin-top: 4px; }
+
+  .status-bar {
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-radius: 12px;
+    padding: 16px 22px;
+    font-weight: 700;
+    font-size: 18px;
+    display: flex;
+    justify-content: space-between;
+  }
+</style>
+</head>
+<body>
+  <div class="overlay-card">
+    <div class="top">
+      <div class="title">Remotion Overlay Asset</div>
+      <span class="badge mono">TRANSPARENT PNG</span>
+    </div>
+    <div class="metric-box">
+      <div>
+        <div class="val">100% Sharp</div>
+        <div class="sub">Zero background bleed · Alpha channel preserved</div>
+      </div>
+      <div class="mono" style="color: var(--accent); font-size: 15px;">1920 × 1080</div>
+    </div>
+    <div class="status-bar">
+      <span>Ready for &lt;Img src={staticFile(...)} /&gt;</span>
+      <span class="mono">--transparent</span>
+    </div>
+  </div>
+</body>
+</html>

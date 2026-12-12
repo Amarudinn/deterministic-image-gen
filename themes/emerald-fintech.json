@@ -1,0 +1,18 @@
+{
+  "name": "emerald-fintech",
+  "label": "Emerald Fintech",
+  "description": "Deep forest obsidian paired with crisp mint-emerald highlights for DeFi, finance, and infra products.",
+  "tokens": {
+    "bg": "#07110D",
+    "surface": "#0E1D17",
+    "surface-alt": "#0A1511",
+    "text": "#F0FDF7",
+    "muted": "#8CB3A2",
+    "accent": "#34D399",
+    "accent-ink": "#04160F",
+    "border": "rgba(52, 211, 153, 0.18)",
+    "font-display": "'Inter', 'Segoe UI Variable Display', -apple-system, sans-serif",
+    "font-serif": "'Georgia', 'Times New Roman', serif",
+    "font-mono": "'JetBrains Mono', 'SFMono-Regular', 'Consolas', ui-monospace, monospace"
+  }
+}

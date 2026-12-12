@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Package manager logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# Local skill stores & environment files
+.user-store/
+.deterministic-image-gen/
+.env
+.env.local
+.env.*.local
+
+# Generated renders, scratch & build outputs
+out/
+output/
+dist/
+tmp/
+temp/
+.cache/
+coverage/
+
+# OS metadata
+.DS_Store
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Editors & IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

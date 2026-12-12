@@ -1,0 +1,18 @@
+{
+  "name": "crimson-press",
+  "label": "Crimson Editorial Press",
+  "description": "Classic warm newsprint paper with deep ink typography and authoritative crimson editorial accents.",
+  "tokens": {
+    "bg": "#FAF8F5",
+    "surface": "#FFFFFF",
+    "surface-alt": "#F1ECE4",
+    "text": "#161311",
+    "muted": "#615A54",
+    "accent": "#B91C1C",
+    "accent-ink": "#FFFFFF",
+    "border": "rgba(22, 19, 17, 0.14)",
+    "font-display": "'Georgia', 'Sitka Text', 'Times New Roman', serif",
+    "font-serif": "'Georgia', 'Sitka Text', serif",
+    "font-mono": "'JetBrains Mono', 'Consolas', ui-monospace, monospace"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "nordic-frost",
+  "label": "Nordic Frost Light",
+  "description": "Clean cool daylight surface with deep slate typography and crisp royal blue accents for SaaS and docs.",
+  "tokens": {
+    "bg": "#F1F5F9",
+    "surface": "#FFFFFF",
+    "surface-alt": "#E2E8F0",
+    "text": "#0F172A",
+    "muted": "#475569",
+    "accent": "#2563EB",
+    "accent-ink": "#FFFFFF",
+    "border": "rgba(15, 23, 42, 0.12)",
+    "font-display": "'Inter', 'Segoe UI Variable Display', -apple-system, sans-serif",
+    "font-serif": "'Georgia', 'Times New Roman', serif",
+    "font-mono": "'JetBrains Mono', 'SFMono-Regular', 'Consolas', ui-monospace, monospace"
+  }
+}

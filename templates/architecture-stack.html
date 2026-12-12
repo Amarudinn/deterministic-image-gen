@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Architecture Stack Diagram</title>
+<style>
+  :root {
+    --bg: #0A0C0B;
+    --surface: #131815;
+    --surface-alt: #0D100E;
+    --text: #F5F7F5;
+    --muted: #9AA69E;
+    --accent: #CBEB90;
+    --accent-ink: #0B0F0C;
+    --border: rgba(255, 255, 255, 0.12);
+    --font-display: 'Segoe UI Variable Display', 'Inter', -apple-system, sans-serif;
+    --font-serif: 'Sitka Text', 'Georgia', serif;
+    --font-mono: 'JetBrains Mono', 'Consolas', ui-monospace, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-display);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .canvas {
+    width: 100%;
+    height: 100%;
+    padding: 4.6vh 4.4vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background:
+      radial-gradient(60% 45% at 50% 0%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 70%),
+      var(--bg);
+  }
+
+  .mono { font-family: var(--font-mono); }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-bottom: 2vh;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .eyebrow {
+    font-size: clamp(11px, 1.3vh, 14px);
+    letter-spacing: 0.16em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 0.7vh;
+  }
+
+  h1 {
+    font-size: clamp(28px, 4.4vh, 52px);
+    letter-spacing: -0.03em;
+    font-weight: 700;
+    line-height: 1.05;
+  }
+
+  .stack {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.4vh;
+    padding: 2vh 0;
+  }
+
+  .tier {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2.3vh 2.4vw;
+    display: grid;
+    grid-template-columns: 0.34fr 0.66fr;
+    align-items: center;
+    gap: 2vw;
+  }
+
+  .tier.primary {
+    border-color: color-mix(in srgb, var(--accent) 48%, var(--border));
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.25);
+  }
+
+  .tier.recessed {
+    background: var(--surface-alt);
+  }
+
+  .tier-idx {
+    font-size: clamp(10px, 1.2vh, 13px);
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 0.5vh;
+  }
+
+  .tier.recessed .tier-idx { color: var(--muted); }
+
+  .tier-title {
+    font-size: clamp(18px, 2.3vh, 26px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .tier-sub {
+    font-size: clamp(12px, 1.4vh, 15px);
+    color: var(--muted);
+    margin-top: 0.4vh;
+  }
+
+  .nodes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.1vw;
+  }
+
+  .node {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.5vh 1.2vw;
+  }
+
+  .tier.primary .node {
+    border-color: color-mix(in srgb, var(--accent) 28%, var(--border));
+  }
+
+  .node-name {
+    font-size: clamp(13px, 1.6vh, 17px);
+    font-weight: 600;
+    margin-bottom: 0.3vh;
+  }
+
+  .node-desc {
+    font-size: clamp(11px, 1.25vh, 13.5px);
+    color: var(--muted);
+  }
+
+  .connector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: var(--muted);
+    font-size: clamp(10px, 1.15vh, 12px);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 1.8vh;
+    border-top: 1px solid var(--border);
+    font-size: clamp(11px, 1.3vh, 14px);
+    letter-spacing: 0.12em;
+    color: var(--muted);
+  }
+
+  @media (max-aspect-ratio: 11/10) {
+    .tier {
+      grid-template-columns: 1fr;
+      gap: 1.6vh;
+      padding: 2.2vh 4vw;
+    }
+    .nodes { grid-template-columns: 1fr; gap: 1vh; }
+    .node { padding: 1.3vh 3vw; }
+  }
+</style>
+</head>
+<body>
+  <div class="canvas">
+    <header class="header">
+      <div>
+        <div class="eyebrow mono">System Blueprint</div>
+        <h1>Three-Layer Execution Architecture</h1>
+      </div>
+      <div class="mono" style="color: var(--muted); font-size: clamp(11px, 1.3vh, 14px);">ARCHITECTURE · V1</div>
+    </header>
+
+    <main class="stack">
+      <section class="tier primary">
+        <div>
+          <div class="tier-idx mono">Layer 01 · Interface</div>
+          <div class="tier-title">Application Surface</div>
+          <div class="tier-sub">What users see and sign once</div>
+        </div>
+        <div class="nodes">
+          <div class="node"><div class="node-name">Unified Wallet</div><div class="node-desc">Single balance view</div></div>
+          <div class="node"><div class="node-name">Intent Composer</div><div class="node-desc">Outcome declaration</div></div>
+          <div class="node"><div class="node-name">One-Click Confirm</div><div class="node-desc">Zero RPC prompts</div></div>
+        </div>
+      </section>
+
+      <div class="connector mono">↓ Signed Intent Payload ↓</div>
+
+      <section class="tier">
+        <div>
+          <div class="tier-idx mono">Layer 02 · Orchestration</div>
+          <div class="tier-title">Solver &amp; Routing Mesh</div>
+          <div class="tier-sub">Automated liquidity competition</div>
+        </div>
+        <div class="nodes">
+          <div class="node"><div class="node-name">Quote Auction</div><div class="node-desc">Best-price discovery</div></div>
+          <div class="node"><div class="node-name">Remote Accounts</div><div class="node-desc">MPC Chain Signatures</div></div>
+          <div class="node"><div class="node-name">Gas Abstraction</div><div class="node-desc">Sponsored execution</div></div>
+        </div>
+      </section>
+
+      <div class="connector mono">↓ Final Cross-Chain Settlement ↓</div>
+
+      <section class="tier recessed">
+        <div>
+          <div class="tier-idx mono">Layer 03 · Substrate</div>
+          <div class="tier-title">Settlement Networks</div>
+          <div class="tier-sub">Abstracted behind the interface</div>
+        </div>
+        <div class="nodes">
+          <div class="node"><div class="node-name">EVM Ecosystems</div><div class="node-desc">Ethereum · Base · Arb</div></div>
+          <div class="node"><div class="node-name">Non-EVM Chains</div><div class="node-desc">BTC · SOL · SUI · TON</div></div>
+          <div class="node"><div class="node-name">Virtual Chains</div><div class="node-desc">Dedicated app blockspace</div></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer mono">
+      <span>@your_handle</span>
+      <span style="color: var(--accent);">SYSTEM ARCHITECTURE</span>
+      <span>DETERMINISTIC-IMAGE-GEN</span>
+    </footer>
+  </div>
+</body>
+</html>
